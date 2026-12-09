@@ -5,7 +5,7 @@ FROM rocker/r-ver:4.4.2
 # Runtime/build libraries for RPostgres, openssl and httr2 (curl)
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      libpq-dev libssl-dev libcurl4-openssl-dev libxml2-dev \
+      libpq-dev libssl-dev libcurl4-openssl-dev libxml2-dev zlib1g-dev\
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /build
