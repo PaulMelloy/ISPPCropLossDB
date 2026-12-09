@@ -69,17 +69,26 @@ services:
     restart: unless-stopped
     depends_on:
       - app
-    ports:
-      - "80:80"
-      - "443:443"
+    #ports: # this is not needed as the tunnel reaches caddy over the 'external' docker network
+    #  - "80:80"
+    #  - "443:443"
     environment:
       CROPLOSS_DOMAIN: ${CROPLOSS_DOMAIN}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data      # certificates; keep this volume
       - caddy_config:/config
+    networks:
+      default:
+      tunnel:
+        aliases:
+          - croploss-caddy
 
 volumes:
   pgdata:
   caddy_data:
   caddy_config:
+networks:
+  tunnel:
+    external: true
+    name: external
